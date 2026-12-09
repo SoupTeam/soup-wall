@@ -70,16 +70,28 @@ The checked-in `firewall.yaml` loads `policies/default.yaml` at runtime, and a s
 
 ## Agent: protect a local Claude Code session
 
+From the repository root, install once and follow the printed instructions to
+add the hook block to Claude Code's `settings.json`:
+
 ```sh
 ./target/release/agentfw install
+```
+
+In one terminal, start the daemon and leave it running:
+
+```sh
 ./target/release/agentfw serve
 ```
 
-`install` creates the local daemon token and prints the hook block and instructions to add to Claude Code's `settings.json`; apply that printed block before starting a session. In the shell that launches Claude Code, export the token as the printed instructions show (for example, `export AGENTFW_TOKEN="$(cat ~/.agentfw/token)"`). Keep `serve` running. In another terminal, check the daemon:
+In a second terminal, check the daemon before starting Claude Code:
 
 ```sh
 ./target/release/agentfw preflight
 ```
+
+In the shell that launches Claude Code, export `AGENTFW_TOKEN` as the
+installation instructions show (for example,
+`export AGENTFW_TOKEN="$(cat ~/.agentfw/token)"`).
 
 The default `~/.agentfw/config.yaml` posture is **shadow mode**: verdicts are written to `~/.agentfw/audit.jsonl`, but the hook does not block tools. After reviewing real sessions with `agentfw replay`, gate any policy changes against the reviewed corpus:
 
